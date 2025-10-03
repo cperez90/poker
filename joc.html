@@ -45,8 +45,8 @@
         let  ma = [];
         for (i=0;i <5;i++){
             let random = getRndInteger(0,cartes.length);
-            if (cartes[random] in ma){
-
+            if (ma in cartes[random]){
+                console.log("Se ha repetido");
             }else {
                 ma.push(cartes[random]);
             }
