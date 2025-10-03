@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Poker</title>
+</head>
+<body>
+<div id="app"></div>
+<script>
+    /*
+    // Mètode 1
+    document.querySelector("#app").innerHTML=`<img src="assets/cards/2_of_clubs.png" alt"carta">`;
+
+    //Mètode 2
+    const carta = document.createElement("IMG");
+    carta.src = 'assets/cards/3_of_clubs.png'
+    carta.alt = "carta 2";
+
+    document.querySelector("#app").appendChild(carta);
+    */
+
+    function Carta(nombre,pal){
+        this.nombre=nombre;
+        this.pal=pal;
+    }
+
+    function initCartes(){
+        let cartes = [];
+        const pals = ['diamant','trevol','cor','piques'];
+        const nombres = ['2','3','4','5','6','7','8','9','10','J','Q','k','As'];
+        for (const pal of pals){
+            for (const nombre of nombres){
+                cartes.push(new Carta(nombre,pal));
+            }
+        }
+        return cartes;
+    }
+
+    function getRndInteger(min, max) {
+        return Math.floor(Math.random() * (max - min) ) + min;
+    }
+
+    function mix(cartes){
+        let  ma = [];
+        for (i=0;i <5;i++){
+            let random = getRndInteger(0,cartes.length);
+            if (cartes[random] in ma){
+
+            }else {
+                ma.push(cartes[random]);
+            }
+        }
+        return ma;
+    }
+    console.log(mix(initCartes()));
+
+</script>
+</body>
+</html>
