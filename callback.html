@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Title</title>
+</head>
+<body>
+<p>Hola</p>
+<script>
+    function suma(a,b){
+        return a+b;
+    }
+    function resta(a,b){
+        return a-b;
+    }
+    function multiplica(a,b){
+        return a*b;
+    }
+    function dividex(a,b){
+        return a/b;
+    }
+
+    function quadratOperacio(fun,a,b){
+        const r = fun(a,b)*fun(a,b);
+        console.log(r);
+    }
+
+    function funcioTimeOut() {
+        quadratOperacio(suma, 3, 4);
+    }
+    /*
+    //Se llama a la funcion no al resultado de la funcion.
+    quadratOperacio(suma,2,3);
+    quadratOperacio(resta,2,3);
+    quadratOperacio(multiplica,2,3);
+    quadratOperacio(dividex,2,3);
+    */
+    /*
+    //Opcio 1
+    setTimeout(function (){
+        console.log(suma(2,3));
+        console.log(resta(2,3));
+        quadratOperacio(suma,2,3);
+    },3000);
+
+    //opcio 2
+    function funcioTimeOut(){
+        quadratOperacio(suma,3,4);
+    }
+
+    setTimeout(funcioTimeOut,3000);
+
+    //opcio 3
+    setTimeout(quadratOperacio,3000,suma,2,4);
+     */
+
+    //Invoca la funcion funcioTimeOut, invoca el resultado de la funcion funcioTimeOut()
+    document.querySelector("p").addEventListener('click',funcioTimeOut);
+</script>
+</body>
+</html>

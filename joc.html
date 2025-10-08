@@ -20,15 +20,17 @@
     document.querySelector("#app").appendChild(carta);
     */
 
+    //     model
     function Carta(nombre,pal){
         this.nombre=nombre;
         this.pal=pal;
     }
 
+    //Logica de negoci
     function initCartes(){
         let cartes = [];
         const pals = ['diamant','trevol','cor','piques'];
-        const nombres = ['2','3','4','5','6','7','8','9','10','J','Q','k','As'];
+        const nombres = ['2','3','4','5','6','7','8','9','10','J','Q','K','As'];
         for (const pal of pals){
             for (const nombre of nombres){
                 cartes.push(new Carta(nombre,pal));
@@ -38,21 +40,122 @@
     }
 
     function getRndInteger(min, max) {
-        return Math.floor(Math.random() * (max - min) ) + min;
+        return Math.floor(Math.random() * (max - min + 1) ) + min;
     }
+
 
     function mix(cartes){
         let  ma = [];
         for (i=0;i <5;i++){
             let random = getRndInteger(0,cartes.length);
-            if (ma in cartes[random]){
-                console.log("Se ha repetido");
-            }else {
-                ma.push(cartes[random]);
+            //comprovam que les cartes no son repetides
+            while (ma.includes(getRndInteger(0,cartes.length))){
+                random = getRndInteger(0,cartes.length);
             }
+            ma.push(cartes[random]);
         }
         return ma;
     }
+
+    function jugar(cartesAll){
+        //comprovar parrelles (2 numeros son igual)
+        const cartesJoc = mix(cartesAll);
+
+        const isWin = comprovarParelles(cartesJoc);
+
+        pintarJoc(cartesJoc,isWin,cartesAll);
+    }
+
+    function comprovarParelles(cartes){
+        const cartesCheck = [];
+        for (let i=0;i <cartes.length;i++){
+            if(cartesCheck.includes(cartes[i].nombre)){
+                return true;
+            }
+            cartesCheck.push(cartes[i].nombre);
+        }
+        return false;
+    }
+
+    //Vista
+    /*
+    Carta -> url (String)
+    */
+    function urlCarta(carta){
+        let url = "";
+        switch (carta.nombre){
+            case 'J':
+                url += 'jack';
+                break;
+            case 'Q':
+                url += 'queen';
+                break;
+            case 'K':
+                url += 'king';
+                break;
+            case 'As':
+                url += 'ace';
+                break;
+            default:
+                url += carta.nombre;
+        }
+        url += '_of_'
+        switch (carta.pal){
+            case 'diamant':
+                url += 'diamonds';
+                break;
+            case 'trevol':
+                url += 'clubs';
+                break;
+            case 'cor':
+                url += 'hearts';
+                break;
+            case 'piques':
+                url += 'spades';
+                break;
+        }
+        url += '.png';
+        return url;
+    }
+
+    function pintarJoc(cartes,isWin,cartesJoc){
+        const app = document.querySelector("#app");
+        app.innerHTML = '';
+        //Boto jugar
+        const  botoJugar = document.createElement('BUTTON');
+        botoJugar.innerText = 'Jugar';
+        //botoJugar.addEventListener()...
+        botoJugar.addEventListener('click',function (){
+            jugar(cartesJoc);
+        });
+        app.appendChild(botoJugar);
+        for (const carta of cartes){
+            const cartaElement = document.createElement('img');
+            cartaElement.src = `./assets/cards/${urlCarta(carta)}`;
+            cartaElement.alt = `${carta.nombre} de ${carta.pal}`;
+
+            app.appendChild(cartaElement);
+        }
+
+        //Rsultat
+        const  resultat = document.createElement('p');
+        if (isWin){
+            resultat.innerHTML = 'Has guanya!';
+        }else {
+            resultat.innerHTML = 'Has Perdut';
+        }
+        app.appendChild(resultat);
+
+
+    }
+
+    function init(){
+        const cartesAll = initCartes();
+        jugar(cartesAll);
+    }
+
+    init();
+
     console.log(mix(initCartes()));
 
 </script>
